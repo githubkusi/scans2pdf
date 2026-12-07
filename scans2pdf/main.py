@@ -67,11 +67,7 @@ class Scan:
 
     @staticmethod
     def convert(src, tar):
-        # This solution doesn't have the strange 72dpi thing, but results in a
-        # "Missing 'endstream' or incorrect stream length" during pdfunite
-        # cmd = "magick " + src + " pdf:- | pdfjam --paper a4paper --outfile " + tar
-
-        cmd = "magick -page a4 -density 72 " + src + " " + tar
+        cmd = "img2pdf --pagesize A4 --output " + tar + " " + src
         print(cmd)
         os.system(cmd)
 
